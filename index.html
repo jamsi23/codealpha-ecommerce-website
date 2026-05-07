@@ -1,0 +1,289 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobile Store</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+    <div class="logo">Mobile Store</div>
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search mobiles..."
+    />
+
+    <div class="cart-icon">
+      🛒 Cart:
+      <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+    <h1>Latest Smartphones</h1>
+    <p>Best Deals & Offers</p>
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <section class="products" id="product-list">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" />
+
+      <h2>iPhone 15</h2>
+
+      <p class="price">₹79,999</p>
+
+      <button onclick="addToCart('iPhone 15')">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400" />
+
+      <h2>Samsung S24</h2>
+
+      <p class="price">₹69,999</p>
+
+      <button onclick="addToCart('Samsung S24')">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400" />
+
+      <h2>OnePlus 12</h2>
+
+      <p class="price">₹59,999</p>
+
+      <button onclick="addToCart('OnePlus 12')">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=400" />
+
+      <h2>Realme GT</h2>
+
+      <p class="price">₹32,999</p>
+
+      <button onclick="addToCart('Realme GT')">
+        Add to Cart
+      </button>
+    </div>
+
+  </section>
+
+  <!-- CART SECTION -->
+
+  <section class="cart-section">
+    <h2>Cart Items</h2>
+
+    <ul id="cart-items"></ul>
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>/* style.css */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  background:#f4f4f4;
+}
+
+/* NAVBAR */
+
+header{
+  background:#111;
+  color:white;
+  padding:15px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+}
+
+header input{
+  width:40%;
+  padding:10px;
+  border:none;
+  border-radius:5px;
+}
+
+.cart-icon{
+  font-size:18px;
+}
+
+/* HERO */
+
+.hero{
+  height:250px;
+
+  background:linear-gradient(to right,#1e3c72,#2a5298);
+
+  color:white;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+}
+
+.hero h1{
+  font-size:40px;
+}
+
+.hero p{
+  margin-top:10px;
+  font-size:18px;
+}
+
+/* PRODUCTS */
+
+.products{
+  padding:30px;
+
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  gap:20px;
+}
+
+.product{
+  background:white;
+  border-radius:10px;
+  padding:15px;
+
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+
+  transition:0.3s;
+}
+
+.product:hover{
+  transform:translateY(-5px);
+}
+
+.product img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.product h2{
+  margin-top:10px;
+}
+
+.price{
+  margin-top:10px;
+  font-size:20px;
+  color:green;
+}
+
+.product button{
+  margin-top:15px;
+
+  width:100%;
+  padding:12px;
+
+  border:none;
+  background:#ff9900;
+  color:white;
+
+  font-size:16px;
+  border-radius:5px;
+
+  cursor:pointer;
+}
+
+.product button:hover{
+  background:#e68a00;
+}
+
+/* CART */
+
+.cart-section{
+  padding:30px;
+}
+
+.cart-section h2{
+  margin-bottom:20px;
+}
+
+#cart-items li{
+  background:white;
+  padding:15px;
+  margin-bottom:10px;
+  border-radius:5px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:900px){
+
+  .products{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:600px){
+
+  header{
+    flex-direction:column;
+  }
+
+  header input{
+    width:100%;
+  }
+
+  .products{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:30px;
+  }
+
+}
